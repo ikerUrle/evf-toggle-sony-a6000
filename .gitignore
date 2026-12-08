@@ -1,0 +1,15 @@
+# build output (build.sh / build.cmd)
+out/
+*.apk
+*.apk.sha256
+
+# fetched by the build scripts on first build
+jni/platform/
+
+# local signing key: never commit it
+*.keystore
+*.jks
+
+# IDE
+.idea/
+*.iml
