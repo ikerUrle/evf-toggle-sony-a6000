@@ -20,8 +20,10 @@
 - [Why I made this](#why-i-made-this)
 - [Compatibility](#compatibility)
 - [Installing](#installing)
+- [Setting it up](#setting-it-up)
 - [Using it](#using-it)
 - [What it changes](#what-it-changes)
+- [Updating from 1.x](#updating-from-1x)
 - [Uninstalling](#uninstalling)
 - [Troubleshooting](#troubleshooting)
 - [How it works](#how-it-works)
@@ -33,16 +35,17 @@
 
 ## What it is
 
-EVFToggle is a small app that runs on the Sony A6000 itself. Open it once, and from
-then on every press of **C1** moves the picture between the viewfinder and the rear screen.
+EVFToggle is a tiny app that runs on the Sony A6000 itself. Set **C1** to open it, and from then on every press of
+C1 moves the picture between the viewfinder and the rear screen, at once.
 
-The A6300 lets you put *Finder/Monitor* on a custom button. The A6000 doesn't; that option isn't in its menu. The
-setting underneath it is there, though, and this app flips it for you whenever you press C1.
+The A6300 lets you put *Finder/Monitor* on a custom button. The A6000 doesn't; that option isn't in its menu. What
+the A6000 *can* put on a button is *Download Appli.*, which opens an app of your choice. EVFToggle is that app: the
+first press after switching the camera on opens it, it switches the display and starts a tiny watcher. From then on
+C1 switches without opening anything, as fast as a built-in button.
 
-> **note.** Camera apps can't start themselves, so you open EVFToggle once. It takes about three seconds.
-> In my testing it then keeps working through normal power off and on, but taking the battery out stops it. See
-> [How long it lasts](#how-long-it-lasts). And it only knows Viewfinder and Monitor: if FINDER/MONITOR was on *Auto*, the first
-> C1 press takes you off Auto.
+> **note.** It works straight after turning the camera on, after a normal power-off and after taking the battery out:
+> just before the camera goes to sleep, C1 is set back to open the app. It only knows Viewfinder and Monitor: if
+> FINDER/MONITOR was on *Auto*, the first C1 press takes you off Auto.
 
 ## Why I made this
 
@@ -98,65 +101,63 @@ the installer; I use MTP. Turn the camera on and plug it in. The screen should s
 The camera flickers and switches modes by itself for about a minute. Leave it alone and watch the computer, which
 prints `Task completed successfully` when it's done.
 
-**5. Unplug.** The app is under `MENU → Application → Application List → EVFToggle`.
+**5. Unplug** and [set up C1](#setting-it-up).
 
 Updating? Turn it off and remove the old version first (see [Uninstalling](#uninstalling)). The camera won't
 install a new version over an old one that was signed with a different key, and removing it first avoids that.
 
+## Setting it up
+
+Once, after installing:
+
+1. `MENU → Custom Key Settings → Custom Button 1` → **Download Appli.**
+2. Choose **EVF Toggle** as the app it opens.
+
+That's all. Nothing else needs opening or switching on.
+
 ## Using it
 
-Open **EVFToggle** from the Application List. What you see depends on whether it's already running:
-
-| screen | meaning | buttons |
-| --- | --- | --- |
-| **ON** | it wasn't running, now it is. Press C1 | closes by itself, or press any button |
-| **RUNNING** | it was already running | **centre** turns it off; any other button leaves it on |
-| **OFF** | you just turned it off. C1 is back to plain Deactivate Monitor | closes by itself |
-| **COULD NOT START** / **COULD NOT STOP** | something failed. The line underneath says what | any button closes |
-
-So the app works like a switch: open it to turn switching on, open it again and press centre to turn it off.
-
-Then press **C1**:
+Press **C1**:
 
 | press | result |
 | --- | --- |
-| first | picture moves to the viewfinder |
-| second | back to the rear screen |
+| first after switching on | opens the app for a moment: the picture moves to the other display |
+| next | back the other way, instantly (no app opens) |
 
-### How long it lasts
+Opening EVF Toggle from the Application List does the same as a first press: it switches once and starts the
+watcher.
 
-Longer than I expected. Turning the camera off with the power switch doesn't stop it: I've switched off and on many
-times and C1 kept working, without opening the app again. My guess is that the A6000 doesn't fully shut down when you
-flip the switch. It goes into a deep sleep and wakes up where it left off, watcher included.
+To turn it off, give C1 another job in `Custom Key Settings`: the watcher sees that and stops by itself.
 
-**Taking the battery out does stop it.** That's a real shutdown, and the watcher is gone. After a battery swap, open
-the app once more.
+**One gap:** if the battery is pulled while the camera is **on**, C1 is left on *Deactivate Monitor* with nothing
+watching it, so C1 only turns the screen off. Open EVF Toggle once from the Application List and it is back.
 
-If you're not sure whether it's running, just open the app. **RUNNING** means it was, **ON** means it wasn't and now
-is.
-
-I've only seen this on my own camera, so treat it as "seems to", not a promise.
+**Not tested yet:** pressing C1 while recording a movie, and while the camera is still writing a burst to the card.
+Try it once with something you don't mind losing before you rely on it there.
 
 ## What it changes
 
-Two settings, both ones you could set by hand:
+- **FINDER/MONITOR** (the same setting as `MENU → Setup → FINDER/MONITOR`) is set to Viewfinder or Monitor on each
+  press.
+- **C1** switches between *Download Appli.* (while the camera is off) and *Deactivate Monitor* (while it is on),
+  but only while it is one of those two. If you give C1 any other job, EVFToggle never touches it.
+- The state of *Deactivate Monitor* is set to match the display, so the next press always switches.
 
-- **C1** is set to *Deactivate Monitor*. That's the function the app listens to, so if you give C1 another job in
-  `Custom Key Settings`, the switching stops.
-- **FINDER/MONITOR** is set to Viewfinder or Monitor on each press.
+No firmware is touched and nothing is unlocked. A small watcher process runs while the camera is on.
 
-No firmware is touched and nothing is unlocked. The watcher lives in memory only. Turning it off in the app, or taking
-the battery out, removes it completely.
+## Updating from 1.x or 2.x
+
+1. From 1.x only: turn the old watcher off (open the old EVFToggle and press centre on **RUNNING**, or take the
+   battery out).
+2. Remove the old version, install this one (see [Installing](#installing)).
+3. Set C1 as in [Setting it up](#setting-it-up).
 
 ## Uninstalling
 
-**Removing the app:** turn it off first (open it, press centre on **RUNNING**). Then
 `MENU → Application → Application Management → Manage and Remove → EVFToggle`.
 
-Removing the app doesn't change the two settings back. To do that:
-
-- `MENU → Custom Key Settings → C1`, and pick whatever you had before.
-- `MENU → Setup → FINDER/MONITOR → Auto`, to get the eye sensor back.
+Then give C1 another job in `Custom Key Settings`, and if you like, set `MENU → Setup → FINDER/MONITOR → Auto` to get
+the eye sensor back.
 
 ## Troubleshooting
 
@@ -164,11 +165,9 @@ Removing the app doesn't change the two settings back. To do that:
 | --- | --- |
 | `No devices found` when installing | Camera on and showing *USB Mode*. Try the other USB Connection setting (MTP or Mass Storage), another cable or another port |
 | Install refused | Old version still on the camera. Remove it first |
-| **ON**, but C1 does nothing | Check C1 is still *Deactivate Monitor*. If it is, the watcher probably didn't survive the app closing. Please open an issue |
-| C1 turns the screen black but the viewfinder stays off | Same as above: the watcher isn't running. Open the app again |
-| **COULD NOT START** or **COULD NOT STOP** | Send a photo of the screen in an issue. To stop it anyway, take the battery out |
-| Stopped working after a battery swap | Expected. Open the app once more |
-| Stopped working after a normal power-off | Not what I've seen, but possible. Open the app again, and open an issue if it keeps happening |
+| C1 opens another app | C1's *Download Appli.* points at a different app. Set it again, see [Setting it up](#setting-it-up) |
+| C1 turns the screen black but the viewfinder stays off | The watcher is not running (battery pulled while on). Open EVF Toggle once from the Application List |
+| C1 does nothing | Check C1 is still *Download Appli.* with EVF Toggle. If it is, please open an issue |
 
 ## How it works
 
@@ -176,15 +175,31 @@ The app uses three settings from the camera's settings store:
 
 | ID | what it is | values |
 | --- | --- | --- |
-| `0x01070c71` | C1 function | `0x34` = Deactivate Monitor |
-| `0x01070b09` | monitor deactivated | `01` = off, `00` = on. Flips on every C1 press |
 | `0x010708e0` | active display | `01` = Viewfinder, `02` = Monitor. Takes effect at once |
+| `0x01070c71` | C1's function | `5b` = *Download Appli.*, `34` = *Deactivate Monitor* |
+| `0x01070b09` | *Deactivate Monitor* state | `01` = monitor deactivated, `00` = active |
 
-When you open the app, it sets C1 to *Deactivate Monitor* and starts a small native process. That process reads
-`0x01070b09` four times a second. When it changes, the process writes `0x010708e0`: Viewfinder if the monitor was
-just deactivated, Monitor if it came back on. The process detaches from the app so it can outlive it. It also holds
-an abstract socket as a lock, so opening the app twice doesn't start two copies. The same socket is the off switch:
-the app connects to it and sends `q`, and the watcher exits.
+**First press.** While the camera is off, C1 is *Download Appli.*, so the first press opens `ToggleActivity` (no
+window, no history). It switches the display once and starts the watcher, then finishes.
+
+**The watcher** is a native process (double fork, owned by init, as in version 1). It sets C1 to *Deactivate
+Monitor* and sets that function's state to match the display. Ten times a second it reads the state: each C1 press
+flips it, and the watcher writes the matching display (deactivated monitor = viewfinder, so the rear screen is never
+left black). Once a second it checks C1: if C1 now has another job, it stops. An abstract unix socket is both its
+"only one" lock and its command channel.
+
+**Power-off.** About 10 s before the camera sleeps (power switch or auto power-off), Android sends
+`com.android.server.SyncAndroidService.SUSPEND`. Unlike `BOOT_COMPLETED`, it reaches installed apps, even closed ones
+(seen in the a6000 emulator). `PowerReceiver` asks the watcher to park: C1 goes back to *Download Appli.* and the
+settings are synced to flash. With no watcher, the receiver does it itself. A watcher stopped by `SIGTERM` (a real
+shutdown) does the same.
+
+**Wake.** The watcher survives the sleep. It notices the wake from the jump of `CLOCK_BOOTTIME` against
+`CLOCK_MONOTONIC`, or from `SyncAndroidService.RESUME`, sets C1 to *Deactivate Monitor* again and resyncs.
+
+So after a battery change, or if the watcher died while the camera was off, C1 is *Download Appli.* and the next
+press starts everything again. Only a battery pull while the camera is on leaves C1 on *Deactivate Monitor* with no
+watcher; opening the app once fixes it.
 
 This began as a shell script (`evf1.sh`) run over telnet with `bk.elf`. The IDs were found by dumping
 `/setting/Backup.bin` before and after changing things in the menu, and by scanning `0x01070000` to `0x01070dff`
@@ -197,9 +212,12 @@ has no ND filter. Set C1 to `0x40` and it opens.
 
 | path | what's there |
 | --- | --- |
-| `src/com/artec/evftoggle/` | `MainActivity` (screen, starts the watcher), `Display` (IDs and rules, unit tested), `NativeBackup` (JNI) |
-| `jni/jni.cpp` | settings-store read / write / sync, and the watcher |
-| `tools/test.sh` | unit tests, plain JDK 17, no Android SDK |
+| `src/com/artec/evftoggle/ToggleActivity.java` | first press: switch once, start the watcher |
+| `src/com/artec/evftoggle/PowerReceiver.java` | power notices: park C1 before sleep, wake |
+| `src/com/artec/evftoggle/Native.java` | the JNI calls |
+| `jni/jni.c` | the switch, the watcher and its commands, over the settings-store driver |
+| `jni/display.h`, `jni/watch.h` | setting IDs and rules, unit tested |
+| `test/display_test.c`, `test/watch_test.c`, `tools/test.sh` | unit tests, host C compiler only |
 | `.github/workflows/build.yml` | builds the apk on every push |
 
 **Building on GitHub:** push, wait for the green tick, download from *Artifacts*. To publish, create a release and
@@ -213,7 +231,8 @@ ANDROID_NDK=/path/to/android-ndk-r16b ./build.sh     # Linux, WSL, macOS
 build.cmd                                            # Windows
 ```
 
-The first build clones [OpenMemories-Platform](https://github.com/ma1co/OpenMemories-Platform) into `jni/platform`.
+The first build clones [OpenMemories-Platform](https://github.com/ma1co/OpenMemories-Platform) into `jni/platform`;
+only its settings-store driver and the `libosal_uipc` link stub are used.
 The apk is signed v1 only, because the camera rejects v2 and v3 signatures.
 
 ## Credits

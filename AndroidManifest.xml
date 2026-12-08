@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.artec.evftoggle"
-    android:versionCode="10000"
-    android:versionName="1.0.0">
+    android:versionCode="30000"
+    android:versionName="3.0.0">
     <uses-sdk android:minSdkVersion="10" android:targetSdkVersion="10" />
     <application android:label="@string/app_name" android:icon="@drawable/ic_launcher">
-        <activity android:name=".MainActivity" android:label="@string/app_name"
-            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:screenOrientation="landscape">
+        <!-- No window, no history: opened by C1 while it is "Download Appli." (first press after the camera was off)
+             or from the Application List. Switches the display, starts the C1 watcher and closes. -->
+        <activity android:name=".ToggleActivity" android:label="@string/app_name"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:noHistory="true" android:excludeFromRecents="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- The camera's power notices (SyncAndroidService). They reach installed apps even when closed (seen in the
+             a6000 emulator for SUSPEND): before sleeping, C1 goes back to "Download Appli.". -->
+        <receiver android:name=".PowerReceiver">
+            <intent-filter>
+                <action android:name="com.android.server.SyncAndroidService.SUSPEND" />
+                <action android:name="com.android.server.SyncAndroidService.RESUME" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
